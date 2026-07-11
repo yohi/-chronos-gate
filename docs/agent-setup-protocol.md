@@ -34,6 +34,12 @@
    * `cli-hook` (CLI ツール単体として、コマンド実行前に直接呼び出す)
    * `opencode-plugin` (OpenCode プラグインとして導入。サーバーはプラグインが裏で自動起動する)
 
+     > **Note:** OpenCode 本体では現在 `permission.ask` plugin hook が発火しない
+     > 既知の問題があります（関連: [anomalyco/opencode#30509](https://github.com/anomalyco/opencode/pull/30509)）。
+     > そのため、本プラグインは `permission.asked` イベントを購読して Chronos Gate
+     > の判定結果を自動応答する**暫定アダプター**を同梱しています。
+     > OpenCode 本体側の修正がマージされ次第、`permission.ask` hook への移行を予定しています。
+
 2. **配置・起動方法 (Source)**:
    * `remote` (🌟推奨: パッケージをローカルにインストールせず、`uvx` を用いてオンザフライで起動・実行する。GitHub Packages から取得)
    * `local` (ローカルにクローン済みの本リポジトリ `chronos-gate` 内で直接実行・インストールする。ソースコードからビルド)

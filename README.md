@@ -53,6 +53,12 @@ chronos-gate run
 }
 ```
 
+> **Note:** OpenCode 本体では現在 `permission.ask` plugin hook が発火しない
+> 既知の問題があります（関連: [anomalyco/opencode#30509](https://github.com/anomalyco/opencode/pull/30509)）。
+> そのため、本プラグインは `permission.asked` イベントを購読して Chronos Gate
+> の判定結果を自動応答する**暫定アダプター**を同梱しています。
+> OpenCode 本体側の修正がマージされ次第、`permission.ask` hook への移行を予定しています。
+
 ## 設定
 
 主要な環境変数:
