@@ -54,6 +54,7 @@ def _make_settings(max_tokens_per_chunk: int = 1000) -> Settings:
         _env_file=None,  # type: ignore[call-arg]
         storage_backend="sqlite",
         graph_enabled=False,
+        graph_sync_mode="sync",
         cache_backend="inmemory",
         sqlite_db_path=":memory:",
         sqlite_max_concurrent_connections=5,
